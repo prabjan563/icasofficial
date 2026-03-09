@@ -1,0 +1,69 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}About – ICAS Nepal{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span>›</span><span>About</span></div>
+    <h1 style="margin-top:0.75rem">About <span>ICAS</span></h1>
+  </div>
+</div>
+
+<section class="section" style="background:var(--parchment)">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <span class="section-eyebrow">Our Story</span>
+        <div class="bamboo-divider"><span>✦</span></div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--ink);margin-bottom:1.5rem">Building Nepal's Premier Research &amp; Knowledge Institution</h2>
+        <p style="color:var(--text-secondary);line-height:1.9;margin-bottom:1rem">The International Centre for Applied Sciences (ICAS) Pvt. Ltd. was established in <strong>2021</strong> as a prominent institution within Nepal's academic landscape. It is located at <strong>137/20 Manido Marg, Chakupat-11, Lalitpur Metropolitan City, Bagmati Province, Nepal</strong>.</p>
+        <p style="color:var(--text-secondary);line-height:1.9;margin-bottom:1rem">As an essential component of <strong>Universal Engineering and Science College</strong>, ICAS is committed to enhancing knowledge and novelty, and promoting sustainable development through its specialised services in research, consulting, and education.</p>
+        <p style="color:var(--text-secondary);line-height:1.9;margin-bottom:1rem">ICAS's dedication to academic excellence, ethical conduct, and social responsibility is emphasised by its commitment to maintaining high standards and promoting interdisciplinary collaboration.</p>
+        <p style="color:var(--text-secondary);line-height:1.9">By encouraging a culture of continuous learning, ICAS aspires to make a meaningful impact not only within Nepal but also on an international scale.</p>
+      </div>
+      <div style="position:relative">
+        <div class="about-img-frame">
+          
+          <div class="about-img-placeholder" style="height:480px">
+            <img src="{% static 'main/images/icas1.jpg' %}" alt="icas">
+            <div style="z-index:1;text-align:center;padding:1rem;color:var(--gold)">
+              <div style="font-family:'Playfair Display',serif;font-size:1.1rem">ICAS Hall</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-badge"><span class="year">2021</span><span class="year-label">Est. in Nepal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--parchment-dark)">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">What We Do</span>
+      <h2 class="section-title">Core <span class="gold">Services</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem">
+      <div class="obj-card" style="text-align:center;padding:2.5rem"><span style="font-size:2.5rem;display:block;margin-bottom:1rem">🔬</span><h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--crimson);margin-bottom:0.75rem">Research</h3><p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8">Cutting-edge applied research across interdisciplinary fields to solve contemporary challenges.</p></div>
+      <div class="obj-card" style="text-align:center;padding:2.5rem"><span style="font-size:2.5rem;display:block;margin-bottom:1rem">💼</span><h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--crimson);margin-bottom:0.75rem">Consultancy</h3><p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8">Expert consultancy services for organizations, governments, and communities seeking evidence-based solutions.</p></div>
+      <div class="obj-card" style="text-align:center;padding:2.5rem"><span style="font-size:2.5rem;display:block;margin-bottom:1rem">📚</span><h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--crimson);margin-bottom:0.75rem">Education</h3><p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8">High-quality instructional services, training programs, workshops, and seminars for professionals.</p></div>
+      <div class="obj-card" style="text-align:center;padding:2.5rem"><span style="font-size:2.5rem;display:block;margin-bottom:1rem">🌿</span><h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--crimson);margin-bottom:0.75rem">Sustainable Dev.</h3><p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8">Promoting environmentally sustainable practices through research in renewable energy and social development.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section mv-section">
+  <div class="section-inner" style="text-align:center">
+    <span style="font-size:4rem;display:block;margin-bottom:1.5rem">🏫</span>
+    <span class="section-eyebrow" style="color:var(--gold-light)">Part of a Legacy</span>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--white);margin-bottom:1rem">Universal Engineering and<br><span style="color:var(--gold)">Science College</span></h2>
+    <p style="color:rgba(255,255,255,0.6);max-width:600px;margin:0 auto 2rem;line-height:1.9">As an integral component of UESC, ICAS benefits from a rich academic ecosystem that fosters excellence, innovation, and interdisciplinary collaboration at every level.</p>
+    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
+      <a href="{% url 'mission' %}" class="btn btn-gold">Our Mission &amp; Vision</a>
+      <a href="{% url 'contact' %}" class="btn btn-outline">Connect With Us</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

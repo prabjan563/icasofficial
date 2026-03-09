@@ -1,0 +1,70 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Objectives – ICAS Nepal{% endblock %}
+{% block content %}
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>›</span><span>Objectives</span>
+    </div>
+    <h1 style="margin-top:0.75rem">Strategic <span>Objectives</span></h1>
+    <p class="page-sub">Eight pillars guiding ICAS toward meaningful impact</p>
+  </div>
+</div>
+
+<!-- INTRO QUOTE -->
+<section style="background:var(--white);padding:3.5rem 2.5rem;border-bottom:1px solid var(--border)">
+  <div style="max-width:900px;margin:0 auto;text-align:center">
+    <p style="font-family:'EB Garamond',serif;font-size:1.15rem;color:var(--ink-soft);line-height:1.9;font-style:italic">
+      ICAS operates across eight strategic objectives that guide every initiative, program, and partnership —
+      forming the foundation of its commitment to excellence, sustainability, and global impact.
+    </p>
+  </div>
+</section>
+
+<!-- OBJECTIVES GRID -->
+<section class="section" style="background:var(--cream)">
+  <div class="section-inner">
+    <div class="obj-grid">
+      {% for obj in objectives_list %}
+      <div class="obj-card">
+        <span class="obj-number">{{ obj.number }}</span>
+        <span class="obj-icon">{{ obj.icon }}</span>
+        <h4>{{ obj.title }}</h4>
+        <p style="color:var(--text-muted)">{{ obj.description }}</p>
+      </div>
+      {% empty %}
+      <!-- Static fallback if no DB data -->
+      <div class="obj-card"><span class="obj-number">01</span><span class="obj-icon">🎓</span><h4>Academic Excellence</h4><p style="color:var(--text-muted)">Upholding the highest standards of academic integrity and quality across research, consulting, and teaching.</p></div>
+      <div class="obj-card"><span class="obj-number">02</span><span class="obj-icon">💡</span><h4>Innovation &amp; Creativity</h4><p style="color:var(--text-muted)">Fostering an innovative and creative culture within the organisation and in broader educational sectors.</p></div>
+      <div class="obj-card"><span class="obj-number">03</span><span class="obj-icon">🌿</span><h4>Sustainable Development</h4><p style="color:var(--text-muted)">Supporting sustainable practices through research in environmental sciences and renewable energy.</p></div>
+      <div class="obj-card"><span class="obj-number">04</span><span class="obj-icon">🌏</span><h4>Global Impact</h4><p style="color:var(--text-muted)">Cross-border collaborations, international partnerships, and disseminating research across national boundaries.</p></div>
+      <div class="obj-card"><span class="obj-number">05</span><span class="obj-icon">🤝</span><h4>Interdisciplinary Collaboration</h4><p style="color:var(--text-muted)">Bringing together experts from diverse fields to produce holistic, practical solutions to complex problems.</p></div>
+      <div class="obj-card"><span class="obj-number">06</span><span class="obj-icon">⚖️</span><h4>Ethical Responsibility</h4><p style="color:var(--text-muted)">Ensuring all activities adhere to strict ethical guidelines, transparency, and professional accountability.</p></div>
+      <div class="obj-card"><span class="obj-number">07</span><span class="obj-icon">📡</span><h4>Knowledge Dissemination</h4><p style="color:var(--text-muted)">Sharing research findings through publications, seminars, and open channels for broader societal benefit.</p></div>
+      <div class="obj-card"><span class="obj-number">08</span><span class="obj-icon">🏗️</span><h4>Capacity Building</h4><p style="color:var(--text-muted)">Strengthening institutional capabilities and equipping professionals with the skills needed for the modern world.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section style="background:var(--cream-dark);padding:4rem 2.5rem;border-top:1px solid var(--border)">
+  <div style="max-width:600px;margin:0 auto;text-align:center">
+    <h2 style="font-family:'EB Garamond',serif;font-size:2rem;color:var(--navy);margin-bottom:0.75rem">
+      Aligned with Our <span style="color:var(--teal)">Mission</span>
+    </h2>
+    <p style="color:var(--text-muted);margin-bottom:2rem;line-height:1.8;font-size:0.92rem">
+      Each objective reflects ICAS's unwavering commitment to academic excellence, ethical responsibility,
+      and transformative impact — in Nepal and around the world.
+    </p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="{% url 'mission' %}" class="btn btn-primary">Mission &amp; Vision</a>
+      <a href="{% url 'contact' %}" class="btn btn-outline-teal">Partner With Us</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

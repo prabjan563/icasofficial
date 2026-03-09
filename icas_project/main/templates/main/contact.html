@@ -1,0 +1,83 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Contact Us – ICAS Nepal{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span>›</span><span>Contact Us</span></div>
+    <h1 style="margin-top:0.75rem">Get In <span>Touch</span></h1>
+    <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:0.5rem">Reach out for research, consultancy, or general enquiries</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--parchment)">
+  <div class="section-inner">
+    {% if messages %}{% for message in messages %}<div class="alert alert-success">✅ {{ message }}</div>{% endfor %}{% endif %}
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-card" style="margin-bottom:1.5rem">
+          <h3>Contact Information</h3>
+          <span class="subtitle">联系我们 · We're Here For You</span>
+          <div class="contact-detail"><div class="det-icon">📍</div><div><span class="det-label">Address</span><span class="det-value">137/20 Manido Marg, Chakupat-11<br>Lalitpur Metropolitan City<br>Bagmati Province, Nepal</span></div></div>
+          <div class="contact-detail"><div class="det-icon">🕐</div><div><span class="det-label">Office Hours</span><span class="det-value">Sun – Fri: 9:00 AM – 5:00 PM<br>Saturday: Closed</span></div></div>
+          <div class="contact-detail"><div class="det-icon">✉️</div><div><span class="det-label">Email</span><span class="det-value">info@icas.edu.np</span></div></div>
+          <div class="contact-detail"><div class="det-icon">🌐</div><div><span class="det-label">Institution</span><span class="det-value">Universal Engineering and Science College</span></div></div>
+        </div>
+        <div style="background:var(--ink);padding:2rem;border:1px solid rgba(201,168,76,0.15);text-align:center;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem">
+          <span style="font-size:3rem">🗺️</span>
+          <div><div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.1rem">Lalitpur Metropolitan City</div><div style="color:rgba(255,255,255,0.5);font-size:0.8rem">Chakupat-11, Bagmati Province, Nepal</div></div>
+          <a href="https://www.google.com/maps/place/Universal+Engineering+%26+Science+College+%2F+%E0%A4%AF%E0%A5%81%E0%A4%A8%E0%A4%BF%E0%A4%AD%E0%A4%B0%E0%A5%8D%E0%A4%B8%E0%A4%B2+%E0%A4%87%E0%A4%A8%E0%A5%8D%E0%A4%9C%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%B0%E0%A4%BF%E0%A4%99+%E0%A4%8F%E0%A4%A3%E0%A5%8D%E0%A4%A1+%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%A8%E0%A5%8D%E0%A4%B8+%E0%A4%95%E0%A4%B2%E0%A5%87%E0%A4%9C/@27.6810282,85.3135229,15z/data=!4m15!1m8!3m7!1s0x39eb19c7e1832c8d:0x750bfa1a2f08180f!2sChakupat,+Lalitpur+44600!3b1!8m2!3d27.6807138!4d85.3252527!16s%2Fg%2F1tplnqrm!3m5!1s0x39eb19c7a58ed799:0x891c4bc346357c26!8m2!3d27.6798343!4d85.3264613!16s%2Fg%2F12q4wjdzz?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn btn-gold" style="font-size:0.75rem;padding:0.5rem 1.2rem">Open in Google Maps</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <div style="margin-bottom:2rem">
+          <span class="section-eyebrow">Send a Message</span>
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--ink);margin-top:0.25rem">Write to <span style="color:var(--crimson)">ICAS</span></h2>
+        </div>
+        <form method="POST" action="{% url 'contact' %}">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" name="name" placeholder="Your full name" required /></div>
+            <div class="form-group"><label for="email">Email Address *</label><input type="email" id="email" name="email" placeholder="your@email.com" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+977-XXXXXXXXXX" /></div>
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <select id="subject" name="subject" required>
+                <option value="">— Select Subject —</option>
+                <option value="Research Collaboration">Research Collaboration</option>
+                <option value="Consultancy Services">Consultancy Services</option>
+                <option value="Educational Programs">Educational Programs</option>
+                <option value="Partnership / MoU">Partnership / MoU</option>
+                <option value="General Enquiry">General Enquiry</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label for="message">Message *</label><textarea id="message" name="message" placeholder="Describe your inquiry in detail..." required></textarea></div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem">
+            <input type="checkbox" id="consent" required style="width:auto;accent-color:var(--crimson)">
+            <label for="consent" style="font-size:0.78rem;color:var(--text-muted);text-transform:none;letter-spacing:normal;margin:0;cursor:pointer">I consent to ICAS storing my information to respond to this enquiry.</label>
+          </div>
+          <button type="submit" class="btn btn-crimson" style="width:100%;justify-content:center;padding:1rem">Send Message ✉️</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--parchment-dark);padding:3rem 2rem;border-top:1px solid var(--border)">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="section-header" style="margin-bottom:2rem"><span class="section-eyebrow">Departments</span><h2 class="section-title">Reach the Right <span class="gold">Department</span></h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem">
+      <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--crimson);padding:1.5rem"><div style="font-size:1.5rem;margin-bottom:0.5rem">🔬</div><h4 style="font-family:'Playfair Display',serif;color:var(--ink);font-size:0.95rem;margin-bottom:0.3rem">Research Division</h4><p style="font-size:0.78rem;color:var(--text-muted);line-height:1.7">For research collaborations, project proposals, and academic partnerships.</p><a href="mailto:research@icas.edu.np" style="font-size:0.78rem;color:var(--crimson);text-decoration:none;display:block;margin-top:0.75rem">research@icas.edu.np</a></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--gold);padding:1.5rem"><div style="font-size:1.5rem;margin-bottom:0.5rem">💼</div><h4 style="font-family:'Playfair Display',serif;color:var(--ink);font-size:0.95rem;margin-bottom:0.3rem">Consultancy Services</h4><p style="font-size:0.78rem;color:var(--text-muted);line-height:1.7">For expert consultancy and advisory services for organizations.</p><a href="mailto:consult@icas.edu.np" style="font-size:0.78rem;color:var(--crimson);text-decoration:none;display:block;margin-top:0.75rem">consult@icas.edu.np</a></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--sage);padding:1.5rem"><div style="font-size:1.5rem;margin-bottom:0.5rem">📚</div><h4 style="font-family:'Playfair Display',serif;color:var(--ink);font-size:0.95rem;margin-bottom:0.3rem">Educational Programs</h4><p style="font-size:0.78rem;color:var(--text-muted);line-height:1.7">For training programs, workshops, seminars, and course inquiries.</p><a href="mailto:education@icas.edu.np" style="font-size:0.78rem;color:var(--crimson);text-decoration:none;display:block;margin-top:0.75rem">education@icas.edu.np</a></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--ink-soft);padding:1.5rem"><div style="font-size:1.5rem;margin-bottom:0.5rem">🏛</div><h4 style="font-family:'Playfair Display',serif;color:var(--ink);font-size:0.95rem;margin-bottom:0.3rem">Administration</h4><p style="font-size:0.78rem;color:var(--text-muted);line-height:1.7">For general administrative enquiries, media, and official correspondence.</p><a href="mailto:info@icas.edu.np" style="font-size:0.78rem;color:var(--crimson);text-decoration:none;display:block;margin-top:0.75rem">info@icas.edu.np</a></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

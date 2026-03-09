@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Notices – ICAS Nepal{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span>›</span><span>Notices</span></div>
+    <h1 style="margin-top:0.75rem">Notices &amp; <span>Announcements</span></h1>
+    <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:0.5rem">Stay updated with the latest from ICAS</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--parchment)">
+  <div class="section-inner">
+    <div class="filter-tabs">
+      <a href="#" class="filter-tab active" data-filter="all">All Notices</a>
+      <a href="#" class="filter-tab" data-filter="important">Important</a>
+      <a href="#" class="filter-tab" data-filter="regular">General</a>
+    </div>
+    {% for notice in all_notices %}
+    <div class="notice-card {% if notice.is_important %}important{% endif %}" data-category="{% if notice.is_important %}important{% else %}regular{% endif %}">
+      <div class="notice-date">
+        <span class="day">{{ notice.date_posted|date:"d" }}</span>
+        <span class="month">{{ notice.date_posted|date:"M Y" }}</span>
+      </div>
+      <div class="notice-body" style="flex:1">
+        <h4>{{ notice.title }}{% if notice.is_important %}<span class="badge-important">Important</span>{% endif %}</h4>
+        <p>{{ notice.description }}</p>
+        {% if notice.file %}<a href="{{ notice.file.url }}" class="btn btn-crimson" style="margin-top:0.75rem;font-size:0.75rem;padding:0.4rem 1rem">📎 Download</a>{% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="notice-card important" data-category="important">
+      <div class="notice-date"><span class="day">20</span><span class="month">Jan 2025</span></div>
+      <div class="notice-body" style="flex:1"><h4>Annual Research Symposium 2025 <span class="badge-important">Important</span></h4><p>ICAS is pleased to announce the Annual Research Symposium scheduled for March 15–16, 2025. Registration is open for presenters, academics, and industry professionals.</p></div>
+    </div>
+    <div class="notice-card important" data-category="important">
+      <div class="notice-date"><span class="day">15</span><span class="month">Jan 2025</span></div>
+      <div class="notice-body" style="flex:1"><h4>Call for Research Proposals — Q1 2025 <span class="badge-important">Important</span></h4><p>ICAS invites research proposals from faculty, researchers, and graduate students. Deadline: February 28, 2025.</p></div>
+    </div>
+    <div class="notice-card" data-category="regular">
+      <div class="notice-date"><span class="day">10</span><span class="month">Jan 2025</span></div>
+      <div class="notice-body" style="flex:1"><h4>New Consultancy Services — 2025 Intake</h4><p>ICAS is now accepting new consultancy service applications for 2025. Organizations interested are encouraged to submit expressions of interest.</p></div>
+    </div>
+    <div class="notice-card" data-category="regular">
+      <div class="notice-date"><span class="day">05</span><span class="month">Jan 2025</span></div>
+      <div class="notice-body" style="flex:1"><h4>Training Program: Sustainable Development Practices</h4><p>A 4-week intensive training program on sustainable development practices begins February 10, 2025.</p></div>
+    </div>
+    <div class="notice-card" data-category="regular">
+      <div class="notice-date"><span class="day">28</span><span class="month">Dec 2024</span></div>
+      <div class="notice-body" style="flex:1"><h4>International Collaboration MoU Signing</h4><p>ICAS has signed an MoU with partner institutions in South Asia to promote cross-border research and knowledge exchange.</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

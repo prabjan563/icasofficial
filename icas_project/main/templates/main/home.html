@@ -1,0 +1,305 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}ICAS – International Centre for Applied Sciences, Nepal{% endblock %}
+{% block content %}
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-accent-line"></div>
+
+  <div class="hero-circles">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+  </div>
+
+  <div class="hero-content">
+
+    <!-- LEFT -->
+    <div>
+      <div class="hero-kicker anim-1">
+        <span class="hero-kicker-dot"></span>
+        <span class="hero-kicker-text">Est. 2021</span>
+        <span class="hero-kicker-sep"></span>
+        <span class="hero-kicker-loc">Lalitpur, Nepal</span>
+      </div>
+
+      <h1 class="hero-h1 anim-2">
+        International Centre<br>
+        for <em>Applied Sciences</em>
+      </h1>
+
+      <p class="hero-tagline anim-3">Advancing Knowledge · Fostering Innovation · Promoting Sustainability</p>
+
+      <p class="hero-desc anim-3">
+        ICAS Pvt. Ltd. is Nepal's premier institution for research, consultancy, and education —
+        committed to academic excellence and meaningful global impact.
+      </p>
+
+      <div class="hero-actions anim-4">
+        <a href="{% url 'about' %}" class="btn btn-primary">Discover ICAS</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline-white">Get In Touch</a>
+      </div>
+
+      <div class="hero-stats-row anim-5">
+        <div class="hero-stat">
+          <span class="hero-stat-num">2021</span>
+          <span class="hero-stat-label">Year Founded</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">8+</span>
+          <span class="hero-stat-label">Core Objectives</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">3</span>
+          <span class="hero-stat-label">Service Pillars</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">UESC</span>
+          <span class="hero-stat-label">Partner Institution</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — info panels -->
+    <div class="hero-right">
+      <div class="hero-panel">
+        <div class="hero-panel-header">
+          <span class="dot teal"></span>
+          <span class="panel-title">Core Services</span>
+        </div>
+        <div class="hero-panel-body">
+          <div class="hero-panel-item">
+            <span class="panel-item-icon">🔬</span>
+            <div class="panel-item-text">
+              <strong>Research</strong>
+              Applied and interdisciplinary research addressing contemporary challenges in Nepal and internationally.
+            </div>
+          </div>
+          <div class="hero-panel-item">
+            <span class="panel-item-icon">💼</span>
+            <div class="panel-item-text">
+              <strong>Consultancy</strong>
+              Evidence-based advisory services for governments, organisations, and communities.
+            </div>
+          </div>
+          <div class="hero-panel-item">
+            <span class="panel-item-icon">📚</span>
+            <div class="panel-item-text">
+              <strong>Education</strong>
+              Professional training programs, workshops, and instructional services.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-header">
+          <span class="dot gold"></span>
+          <span class="panel-title">Institution</span>
+        </div>
+        <div class="hero-panel-body">
+          <div class="hero-panel-item">
+            <span class="panel-item-icon">📍</span>
+            <div class="panel-item-text">
+              <strong>Location</strong>
+              137/20 Manido Marg, Chakupat-11, Lalitpur Metropolitan City, Bagmati Province, Nepal
+            </div>
+          </div>
+          <div class="hero-panel-item">
+            <span class="panel-item-icon">🏫</span>
+            <div class="panel-item-text">
+              <strong>Parent Institution</strong>
+              Universal Engineering and Science College (UESC)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /hero-content -->
+
+  <div class="scroll-hint">
+    <div class="scroll-track"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+
+<section class="section" style="background: var(--cream)">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <!-- Image -->
+      <div style="position: relative">
+        <div class="about-img-frame">
+          <div class="about-img-placeholder" style="height: 440px">
+            <span class="img-icon">🏛</span>
+<img src="{% static 'main/images/icas2.jpg' %}" alt="ICAS Image">
+            <div class="img-caption">ICAS Headquarters<br><small style="opacity:0.6; font-size:0.8em">Chakupat-11, Lalitpur Metropolitan City</small></div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <span class="year">2021</span>
+          <span class="year-label">Established</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-eyebrow">About ICAS</span>
+        <div class="rule-gold"><span>✦</span></div>
+        <h2 style="margin-bottom: 1.25rem">A Centre of Excellence in Nepal's Academic Landscape</h2>
+        <p style="margin-bottom: 1rem; color: var(--text-body)">The International Centre for Applied Sciences (ICAS) Pvt. Ltd. was established in 2021 as a prominent institution within Nepal's academic landscape. As an essential component of Universal Engineering and Science College, ICAS is committed to enhancing knowledge and promoting sustainable development.</p>
+        <p style="margin-bottom: 1rem; color: var(--text-body)">ICAS's dedication to academic excellence, ethical conduct, and social responsibility is emphasised by its commitment to maintaining high standards and promoting interdisciplinary collaboration.</p>
+
+        <div class="about-details">
+          <div class="detail-chip"><span class="icon">📍</span><div><span class="label">Location</span><span class="value">Chakupat-11, Lalitpur</span></div></div>
+          <div class="detail-chip"><span class="icon">🏫</span><div><span class="label">Parent Institution</span><span class="value">UESC Nepal</span></div></div>
+          <div class="detail-chip"><span class="icon">🔬</span><div><span class="label">Focus Areas</span><span class="value">Research &amp; Consultancy</span></div></div>
+          <div class="detail-chip"><span class="icon">🌏</span><div><span class="label">Scope</span><span class="value">Nepal &amp; International</span></div></div>
+        </div>
+
+        <div style="margin-top: 2rem">
+          <a href="{% url 'about' %}" class="btn btn-primary">Learn More</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section mv-section">
+  <div class="section-inner">
+    <div class="section-header center">
+      <span class="section-eyebrow" style="color: var(--teal-light)">Our Foundation</span>
+      <h2 class="section-title" style="color: #fff">Mission &amp; <span style="color: var(--gold-light)">Vision</span></h2>
+      <p class="section-subtitle" style="color: rgba(255,255,255,0.45)">Guided by purpose, driven by excellence</p>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <span class="card-icon">🎯</span>
+        <h3>Our Mission</h3>
+        <span class="card-chin">Shǐmìng · 使命</span>
+        <p>To provide high-quality research, consultancy, and instructional services in Nepal and internationally — enhancing academic excellence, fostering innovation, and promoting sustainable development.</p>
+      </div>
+      <div class="mv-card vision">
+        <span class="card-icon">🌟</span>
+        <h3>Our Vision</h3>
+        <span class="card-chin">Yuànjǐng · 愿景</span>
+        <p>To establish itself as a worldwide-renowned hub of knowledge, driving positive transformation through cutting-edge research, consulting, and instructional programs that address the challenges of the contemporary world.</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 2.5rem">
+      <a href="{% url 'mission' %}" class="btn btn-gold">Explore Mission &amp; Vision</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="background: var(--cream-dark)">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Strategic Objectives</span>
+      <h2 class="section-title">What We <span class="gold">Strive For</span></h2>
+      <p class="section-subtitle">Eight pillars driving ICAS's commitment to excellence and impact</p>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-card">
+        <span class="obj-number">01</span>
+        <span class="obj-icon">🎓</span>
+        <h4>Academic Excellence</h4>
+        <p>Upholding the highest standards of academic integrity and quality across research, consulting, and teaching.</p>
+      </div>
+      <div class="obj-card">
+        <span class="obj-number">02</span>
+        <span class="obj-icon">💡</span>
+        <h4>Innovation &amp; Creativity</h4>
+        <p>Fostering an innovative and creative culture within the organisation and in broader educational sectors.</p>
+      </div>
+      <div class="obj-card">
+        <span class="obj-number">03</span>
+        <span class="obj-icon">🌿</span>
+        <h4>Sustainable Development</h4>
+        <p>Supporting sustainable practices through research in environmental sciences and renewable energy.</p>
+      </div>
+      <div class="obj-card">
+        <span class="obj-number">04</span>
+        <span class="obj-icon">🌏</span>
+        <h4>Global Impact</h4>
+        <p>Cross-border collaborations, international partnerships, and disseminating research across national boundaries.</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 2.5rem">
+      <a href="{% url 'objectives' %}" class="btn btn-outline-teal">View All 8 Objectives</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--white)">
+  <div class="section-inner">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem">
+      <div>
+        <span class="section-eyebrow">Latest Updates</span>
+        <h2 class="section-title">Notices &amp; <span class="gold">Announcements</span></h2>
+      </div>
+      <a href="{% url 'notices' %}" class="btn btn-outline-navy" style="font-size:0.78rem">View All →</a>
+    </div>
+
+    {% for notice in recent_notices %}
+    <div class="notice-card {% if notice.is_important %}important{% endif %}">
+      <div class="notice-date">
+        <span class="day">{{ notice.date_posted|date:"d" }}</span>
+        <span class="month">{{ notice.date_posted|date:"M Y" }}</span>
+      </div>
+      <div class="notice-body">
+        <h4>{{ notice.title }}{% if notice.is_important %}<span class="badge-important">Important</span>{% endif %}</h4>
+        <p>{{ notice.description|truncatewords:20 }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <div class="notice-card important">
+      <div class="notice-date"><span class="day">15</span><span class="month">Jan 2025</span></div>
+      <div class="notice-body">
+        <h4>Upcoming Research Symposium 2025 <span class="badge-important">Important</span></h4>
+        <p>ICAS is pleased to announce the Annual Research Symposium scheduled for March 2025. Registration is now open for presenters and academics.</p>
+      </div>
+    </div>
+    <div class="notice-card">
+      <div class="notice-date"><span class="day">10</span><span class="month">Jan 2025</span></div>
+      <div class="notice-body">
+        <h4>Consultancy Services – New Intake</h4>
+        <p>ICAS is accepting new consultancy service applications for Q1 2025.</p>
+      </div>
+    </div>
+    <div class="notice-card">
+      <div class="notice-date"><span class="day">05</span><span class="month">Jan 2025</span></div>
+      <div class="notice-body">
+        <h4>Training Program on Sustainable Development</h4>
+        <p>A specialised training program on sustainable development practices begins February 2025.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <p style="font-size:0.68rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal-light); margin-bottom:0.75rem">Partner With Us</p>
+    <h2>Work with <span>ICAS</span> for Excellence</h2>
+    <p>Whether you seek research collaboration, consultancy services, or educational programs — ICAS is your gateway to world-class applied sciences in Nepal.</p>
+    <div class="cta-actions">
+      <a href="{% url 'contact' %}" class="btn btn-primary">Contact Us Today</a>
+      <a href="{% url 'downloads' %}" class="btn btn-outline-white">Download Brochure</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

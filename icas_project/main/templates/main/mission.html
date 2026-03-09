@@ -1,0 +1,171 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Mission & Vision – ICAS Nepal{% endblock %}
+{% block content %}
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>›</span><span>Mission &amp; Vision</span>
+    </div>
+    <h1 style="margin-top:0.75rem">Mission &amp; <span>Vision</span></h1>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="section" style="background:var(--cream)">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div>
+        <span class="section-eyebrow">Our Purpose</span>
+        <div class="rule-gold"><span>🎯</span></div>
+        <h2 style="color:var(--navy);margin-bottom:1.25rem">Our <span style="color:var(--teal)">Mission</span></h2>
+
+        <div class="quote-block" style="margin-bottom:1.75rem">
+          <p>"To provide high-quality research, consultancy, and instructional services in Nepal and outside,
+          to enhance advanced academic excellence, foster innovation, and promote sustainable development."</p>
+        </div>
+
+        <p style="color:var(--text-body);margin-bottom:1.5rem">
+          ICAS pursues this mission through rigorous research, expert-led consultancy, and transformative
+          educational programs — always upholding the highest standards of integrity, innovation, and impact.
+        </p>
+
+        <!-- Pillars -->
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <div style="flex:1;min-width:90px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;text-align:center">
+            <div style="font-size:1.6rem;margin-bottom:0.35rem">🔬</div>
+            <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)">Research</div>
+          </div>
+          <div style="flex:1;min-width:90px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;text-align:center">
+            <div style="font-size:1.6rem;margin-bottom:0.35rem">💼</div>
+            <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)">Consultancy</div>
+          </div>
+          <div style="flex:1;min-width:90px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;text-align:center">
+            <div style="font-size:1.6rem;margin-bottom:0.35rem">📚</div>
+            <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)">Education</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: mission summary card -->
+      <div style="background:var(--navy);padding:3rem;border-radius:var(--radius);color:#fff;position:relative;overflow:hidden">
+        <div style="position:absolute;right:-1.5rem;top:-1.5rem;font-size:12rem;color:rgba(255,255,255,0.03);font-family:serif;line-height:1;user-select:none">使</div>
+        <div style="position:relative;z-index:1">
+          <span style="font-size:2.5rem;display:block;margin-bottom:1.25rem">🎯</span>
+          <h3 style="color:var(--gold-light);margin-bottom:1rem">Mission at a Glance</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem">
+            <li style="display:flex;gap:0.75rem;align-items:flex-start">
+              <span style="color:var(--teal-light);flex-shrink:0;margin-top:2px">◆</span>
+              <span style="font-size:0.87rem;color:rgba(255,255,255,0.72);line-height:1.7">High-quality research &amp; consultancy in Nepal and internationally</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;align-items:flex-start">
+              <span style="color:var(--teal-light);flex-shrink:0;margin-top:2px">◆</span>
+              <span style="font-size:0.87rem;color:rgba(255,255,255,0.72);line-height:1.7">Advancing academic excellence through world-class instructional services</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;align-items:flex-start">
+              <span style="color:var(--teal-light);flex-shrink:0;margin-top:2px">◆</span>
+              <span style="font-size:0.87rem;color:rgba(255,255,255,0.72);line-height:1.7">Fostering innovation as the cornerstone of progress and growth</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;align-items:flex-start">
+              <span style="color:var(--teal-light);flex-shrink:0;margin-top:2px">◆</span>
+              <span style="font-size:0.87rem;color:rgba(255,255,255,0.72);line-height:1.7">Promoting sustainable development for a better future</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="section" style="background:var(--navy)">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <!-- Left: vision summary card -->
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-top:2px solid var(--gold);border-radius:var(--radius);padding:3rem;color:#fff">
+        <span style="font-size:2.5rem;display:block;margin-bottom:1.25rem">🌟</span>
+        <h3 style="color:var(--gold-light);margin-bottom:1rem">Vision at a Glance</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem">
+          <li style="display:flex;gap:0.75rem;align-items:flex-start">
+            <span style="color:var(--gold-light);flex-shrink:0;margin-top:2px">◆</span>
+            <span style="font-size:0.87rem;color:rgba(255,255,255,0.68);line-height:1.7">Worldwide-renowned hub of knowledge and applied sciences</span>
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start">
+            <span style="color:var(--gold-light);flex-shrink:0;margin-top:2px">◆</span>
+            <span style="font-size:0.87rem;color:rgba(255,255,255,0.68);line-height:1.7">Driving positive transformation through cutting-edge research</span>
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start">
+            <span style="color:var(--gold-light);flex-shrink:0;margin-top:2px">◆</span>
+            <span style="font-size:0.87rem;color:rgba(255,255,255,0.68);line-height:1.7">Consulting and instructional programs for contemporary challenges</span>
+          </li>
+          <li style="display:flex;gap:0.75rem;align-items:flex-start">
+            <span style="color:var(--gold-light);flex-shrink:0;margin-top:2px">◆</span>
+            <span style="font-size:0.87rem;color:rgba(255,255,255,0.68);line-height:1.7">Addressing global possibilities with innovative solutions</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: text -->
+      <div>
+        <span class="section-eyebrow" style="color:var(--teal-light)">Our Future</span>
+        <div class="rule-gold"><span>🌟</span></div>
+        <h2 style="color:#fff;margin-bottom:1.25rem">Our <span style="color:var(--gold-light)">Vision</span></h2>
+
+        <div class="quote-block quote-block-gold" style="margin-bottom:1.75rem;background:rgba(255,255,255,0.05)">
+          <p style="color:rgba(255,255,255,0.88)">"To establish itself as a worldwide renowned hub of knowledge, driving positive transformation
+          via cutting-edge research, consulting, and instructional programs that tackle the possibilities
+          and problems of the contemporary world."</p>
+        </div>
+
+        <div style="margin-top:2rem">
+          <a href="{% url 'objectives' %}" class="btn btn-gold">View Our Objectives →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="section" style="background:var(--cream-dark)">
+  <div class="section-inner">
+    <div class="section-header center">
+      <span class="section-eyebrow">Core Values</span>
+      <h2 class="section-title">What <span class="gold">Defines</span> Us</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🎓</div>
+        <h4>Excellence</h4>
+        <p>Upholding the highest academic and professional standards in everything we do.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚖️</div>
+        <h4>Integrity</h4>
+        <p>Transparency and ethical conduct as the foundation of our work.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💡</div>
+        <h4>Innovation</h4>
+        <p>Fostering creativity and cutting-edge thinking across all disciplines.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌿</div>
+        <h4>Sustainability</h4>
+        <p>Committed to lasting positive environmental and social impact.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h4>Collaboration</h4>
+        <p>Building bridges across disciplines, institutions, and borders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

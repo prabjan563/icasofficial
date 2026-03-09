@@ -1,0 +1,121 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Downloads – ICAS Nepal{% endblock %}
+{% block content %}
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>›</span><span>Downloads</span>
+    </div>
+    <h1 style="margin-top:0.75rem">Downloads &amp; <span>Resources</span></h1>
+    <p class="page-sub">Access forms, reports, brochures, and publications</p>
+  </div>
+</div>
+
+<!-- DOWNLOADS LIST -->
+<section class="section" style="background:var(--cream)">
+  <div class="section-inner">
+
+    <!-- Category filters -->
+    <div class="filter-tabs">
+      <a href="{% url 'downloads' %}" class="filter-tab {% if not selected_category %}active{% endif %}">All Resources</a>
+      {% for cat_key, cat_label in categories %}
+      <a href="{% url 'downloads' %}?category={{ cat_key }}"
+         class="filter-tab {% if selected_category == cat_key %}active{% endif %}">{{ cat_label }}</a>
+      {% endfor %}
+    </div>
+
+    {% for dl in all_downloads %}
+    <div class="dl-card">
+      <div class="dl-icon">
+        {% if dl.category == 'form' %}📋
+        {% elif dl.category == 'report' %}📊
+        {% elif dl.category == 'brochure' %}📰
+        {% elif dl.category == 'publication' %}📖
+        {% else %}📁{% endif %}
+      </div>
+      <div class="dl-info">
+        <h4>{{ dl.title }}</h4>
+        <div class="dl-meta">
+          <span class="dl-badge">{{ dl.get_category_display }}</span>
+          {{ dl.date_uploaded|date:"d M Y" }} · {{ dl.download_count }} downloads
+          {% if dl.description %}<br><span style="color:var(--text-muted)">{{ dl.description }}</span>{% endif %}
+        </div>
+      </div>
+      <a href="{{ dl.file.url }}" class="btn btn-primary" style="font-size:0.78rem" download>📥 Download</a>
+    </div>
+    {% empty %}
+    <!-- Static fallback -->
+    <div class="dl-card">
+      <div class="dl-icon">📋</div>
+      <div class="dl-info">
+        <h4>ICAS Consultancy Service Application Form</h4>
+        <div class="dl-meta"><span class="dl-badge">Form</span>15 Jan 2025 · 128 downloads<br><span style="color:var(--text-muted)">Official application form for organisations seeking ICAS consultancy services.</span></div>
+      </div>
+      <a href="#" class="btn btn-primary" style="font-size:0.78rem">📥 Download</a>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">📊</div>
+      <div class="dl-info">
+        <h4>ICAS Annual Report 2023–2024</h4>
+        <div class="dl-meta"><span class="dl-badge">Report</span>01 Jan 2025 · 342 downloads<br><span style="color:var(--text-muted)">Comprehensive annual report covering research activities and achievements.</span></div>
+      </div>
+      <a href="#" class="btn btn-primary" style="font-size:0.78rem">📥 Download</a>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">📰</div>
+      <div class="dl-info">
+        <h4>ICAS Institutional Brochure 2024</h4>
+        <div class="dl-meta"><span class="dl-badge">Brochure</span>20 Dec 2024 · 215 downloads<br><span style="color:var(--text-muted)">Overview of ICAS's services, objectives, and research capabilities.</span></div>
+      </div>
+      <a href="#" class="btn btn-primary" style="font-size:0.78rem">📥 Download</a>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">📖</div>
+      <div class="dl-info">
+        <h4>Research Journal Vol. 2, Issue 1 (2024)</h4>
+        <div class="dl-meta"><span class="dl-badge">Publication</span>15 Dec 2024 · 489 downloads<br><span style="color:var(--text-muted)">Latest edition of ICAS's peer-reviewed research journal.</span></div>
+      </div>
+      <a href="#" class="btn btn-primary" style="font-size:0.78rem">📥 Download</a>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">📋</div>
+      <div class="dl-info">
+        <h4>Training Program Registration Form</h4>
+        <div class="dl-meta"><span class="dl-badge">Form</span>10 Dec 2024 · 87 downloads<br><span style="color:var(--text-muted)">Registration form for ICAS training programs and seminars.</span></div>
+      </div>
+      <a href="#" class="btn btn-primary" style="font-size:0.78rem">📥 Download</a>
+    </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<section style="background:var(--navy);padding:3.5rem 2.5rem">
+  <div style="max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:center">
+
+    <div>
+      <div style="font-size:1.8rem;margin-bottom:0.6rem">📧</div>
+      <h4 style="font-family:'EB Garamond',serif;font-size:1rem;color:var(--gold-light);margin-bottom:0.4rem">Request Documents</h4>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.7">Need a specific resource? Contact us to request documents not listed here.</p>
+    </div>
+
+    <div>
+      <div style="font-size:1.8rem;margin-bottom:0.6rem">🔒</div>
+      <h4 style="font-family:'EB Garamond',serif;font-size:1rem;color:var(--gold-light);margin-bottom:0.4rem">Secure Downloads</h4>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.7">All files are scanned and verified. Your downloads are safe and authentic.</p>
+    </div>
+
+    <div>
+      <div style="font-size:1.8rem;margin-bottom:0.6rem">♻️</div>
+      <h4 style="font-family:'EB Garamond',serif;font-size:1rem;color:var(--gold-light);margin-bottom:0.4rem">Regularly Updated</h4>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.7">Resources are updated regularly. Check back frequently for the latest publications.</p>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

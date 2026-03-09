@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}ICAS – International Centre for Applied Sciences{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}" />
+</head>
+<body>
+
+
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+
+    <a href="{% url 'home' %}" class="navbar-brand">
+
+      <div class="brand-logo-box">
+        <img src="{% static 'main/images/logoicas.jpg' %}" alt="ICAS Logo">
+        <span class="brand-logo-fallback"></span>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name"></span>
+        <span class="brand-sub">Pvt. Ltd. · Nepal · Est. 2021</span>
+      </div>
+    </a>
+
+    <!-- DESKTOP NAV -->
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}" {% if page == 'home' %}class="active"{% endif %}>Home</a></li>
+      <li class="dropdown">
+        <a href="{% url 'about' %}" {% if page == 'about' %}class="active"{% endif %}>About ›</a>
+        <div class="dropdown-menu">
+          <a href="{% url 'about' %}">Overview</a>
+          <a href="{% url 'mission' %}">Mission &amp; Vision</a>
+          <a href="{% url 'objectives' %}">Objectives</a>
+        </div>
+      </li>
+      <li><a href="{% url 'mission' %}" {% if page == 'mission' %}class="active"{% endif %}>Mission &amp; Vision</a></li>
+      <li><a href="{% url 'objectives' %}" {% if page == 'objectives' %}class="active"{% endif %}>Objectives</a></li>
+      <li><a href="{% url 'notices' %}" {% if page == 'notices' %}class="active"{% endif %}>Notices</a></li>
+      <li><a href="{% url 'downloads' %}" {% if page == 'downloads' %}class="active"{% endif %}>Downloads</a></li>
+      <li><a href="{% url 'contact' %}" class="nav-cta">Contact Us</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <a href="{% url 'home' %}">Home</a>
+  <a href="{% url 'about' %}">About ICAS</a>
+  <a href="{% url 'mission' %}">Mission &amp; Vision</a>
+  <a href="{% url 'objectives' %}">Objectives</a>
+  <a href="{% url 'notices' %}">Notices</a>
+  <a href="{% url 'downloads' %}">Downloads</a>
+  <a href="{% url 'contact' %}">Contact Us</a>
+</div>
+
+
+{% block content %}{% endblock %}
+
+
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <div class="brand-name">ICAS</div>
+      <span class="brand-tagline">International Centre for Applied Sciences Pvt. Ltd.</span>
+      <p>Established in 2021, ICAS is a premier research, consultancy, and education institution in Nepal — part of Universal Engineering and Science College — committed to academic excellence and sustainable development.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Facebook">f</a>
+        <a href="#" class="social-link" aria-label="Twitter / X">𝕏</a>
+        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-link" aria-label="Email">@</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About ICAS</a></li>
+        <li><a href="{% url 'mission' %}">Mission &amp; Vision</a></li>
+        <li><a href="{% url 'objectives' %}">Objectives</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="{% url 'notices' %}">Notices</a></li>
+        <li><a href="{% url 'downloads' %}">Downloads</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Research</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">137/20 Manido Marg</a></li>
+        <li><a href="#">Chakupat-11, Lalitpur</a></li>
+        <li><a href="#">Bagmati Province, Nepal</a></li>
+        <li><a href="{% url 'contact' %}">Send a Message</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2024 <span class="gold-text">ICAS Pvt. Ltd.</span> All rights reserved. &nbsp;|&nbsp; 137/20 Manido Marg, Chakupat-11, Lalitpur Metropolitan City, Nepal</p>
+  </div>
+</footer>
+
+<script src="{% static 'main/js/main.js' %}"></script>
+</body>
+</html>
